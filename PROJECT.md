@@ -14,20 +14,8 @@ IT-, lösnings- och systemarkitekter, seniora utvecklare och tekniska ledare.
 
 ## Distribution
 
-Chat ZIP, Custom GPT, Claude Projects och OpenAI Plugin byggs från samma canonical instruktion och Knowledge-bas.
+Sex aktiva peer runtimes: Chat ZIP, OpenAI Plugin, Claude Projects, Claude Skills, Claude Plugin och OpenCode. Custom GPT är historiskt och avaktiverat.
 
+Projektet är guided och kräver inget persistent state eller separat runtime-Engine. Samma capability-, artifact-, workspace/state- och tool-kontrakt gäller för samtliga mål. Fem domänskills och den gemensamma canonical kärnan behålls. Claude Plugin får en genererad startskill som routar till en av de fem. Aktuell webbresearch och filinput är värdmiljöberoende.
 
-## GPT Byggaren 1.5-arkitektur
-
-Projektet är guided och kräver inte persistent state för kärnuppgiften.
-
-Aktiva peer runtimes:
-- ChatGPT Chat
-- ChatGPT Custom
-- Claude Projects
-- OpenAI Plugin
-
-Bedömd men inaktiv:
-- OpenCode
-
-De aktiva distributionerna bär samma plattformsneutrala capability-, artifact-, workspace_state- och tool-kontrakt. Claude Projects använder Project Instructions och Knowledge utan Claude Code-specifika konventioner. OpenAI Plugin använder en skills-first-adapter med Knowledge som references och ADR-mallen som asset; inga runtime-skript eller MCP-wrapper krävs.
+Byggmotor: GPT Byggaren 1.7.1. Projektversion: 1.4.0 (kandidat).

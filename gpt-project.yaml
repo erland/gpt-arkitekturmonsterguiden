@@ -28,7 +28,7 @@ analysis:
         produktresearch är plattformsberoende på samma sätt som i övriga runtimes.
     - runtime_id: opencode
       suitability: reduced
-      activate_by_default: false
+      activate_by_default: true
       reason: Kärnanalysen kan köras men lokal workspace/shell-exekvering tillför
         ingen central förmåga för rådgivningsflödet.
     - runtime_id: openai_plugin
@@ -37,6 +37,16 @@ analysis:
       reason: Skills-first passar rådgivningsflödet väl eftersom canonical beteende
         och Knowledge kan bäras utan persistent state, runtime-skript eller custom
         tools.
+    - runtime_id: claude_skills
+      suitability: reduced
+      rationale: Textbaserad rådgivning och explicita Skill-resurser; hostacceptans
+        återstår.
+      activate_by_default: true
+    - runtime_id: claude_plugin
+      suitability: reduced
+      rationale: Textbaserad rådgivning och explicita Skill-resurser; hostacceptans
+        återstår.
+      activate_by_default: true
 model_robustness:
   level: guided
   rationale: Flerstegsanalysen behöver en kort operativ kärna och gates men inget
@@ -170,7 +180,7 @@ runtime:
   chat_zip:
     enabled: true
     entrypoint: START-HERE.md
-    start_here_template: build-templates/START-HERE.chat.md.tpl
+    start_here_template: templates/START-HERE.chat.md.tpl
   claude:
     enabled: true
     role: peer_distribution
@@ -183,17 +193,7 @@ runtime:
       require_instructions: true
       require_runtime_contract: true
     templates:
-      readme: build-templates/README.claude.md.tpl
-  openai_plugin:
-    enabled: true
-    role: peer_distribution
-    mode: skills_first
-    compatibility: equivalent_runtime_dependent
-    entrypoint: skills/arkitekturmonsterguiden/SKILL.md
-    web_dependency: host_runtime
-    file_input_dependency: host_runtime
-    mcp_generated: false
-    script_resources: none
+      readme: templates/README.claude.md.tpl
   custom_gpt:
     enabled: false
     instruction:
@@ -217,11 +217,16 @@ runtime:
       assets: assets
       scripts: scripts
     templates:
-      readme: build-templates/README.plugin.md.tpl
+      readme: templates/README.plugin.md.tpl
     validation:
       require_manifest: true
       require_skill: true
       require_skill_frontmatter: true
+    compatibility: equivalent_runtime_dependent
+    web_dependency: host_runtime
+    file_input_dependency: host_runtime
+    mcp_generated: false
+    script_resources: none
   opencode:
     enabled: true
     role: peer_distribution
@@ -234,7 +239,7 @@ runtime:
       runtime_contract: .opencode/runtime-contract.json
       knowledge: knowledge
     templates:
-      readme: build-templates/README.opencode.md.tpl
+      readme: templates/README.opencode.md.tpl
     skills:
       enabled: true
       directory: .opencode/skills
@@ -245,6 +250,12 @@ runtime:
     validation:
       require_agents_md: true
       require_runtime_contract: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 development:
   plan: docs/development-plan.md
   status: project-status.yaml
@@ -258,6 +269,8 @@ runtime_parity:
   - claude_project
   - opencode
   - openai_plugin
+  - claude_skills
+  - claude_plugin
   compared_categories:
   - behavior
   - capability
@@ -287,6 +300,8 @@ build:
   build_claude_zip: true
   build_opencode_zip: true
   build_plugin_zip: true
+  build_claude_plugin_zip: true
+  build_claude_skills_zip: true
 build_system:
   model: docs/build-system.md
   build_script: scripts/build_distributions.py
@@ -298,6 +313,7 @@ build_system:
   - claude_skills
   - opencode
   - plugin
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -329,6 +345,12 @@ build_system:
       builder: plugin
       artifact_type: plugin_zip
       filename_pattern: <project-id>-plugin-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
   output_root: dist
   working_root: build
   deterministic_zip: true
@@ -340,9 +362,11 @@ build_system:
   - .git/**
   - '**/__pycache__/**'
   - '**/.pytest_cache/**'
+  runtime_target_contract: 2
+  engine_version: 1.7.1
 skills:
   contract_version: 1
-  mode: inferred
+  mode: explicit
   definitions:
   - id: monsterval
     name: monsterval
@@ -353,6 +377,11 @@ skills:
     - knowledge/decision-guide.md
     - knowledge/pattern-model-and-taxonomy.md
     - knowledge/application-and-services.md
+    - knowledge/integration-and-messaging.md
+    - knowledge/data-and-transactions.md
+    - knowledge/resilience-scaling-cloud.md
+    scripts: []
+    assets: []
   - id: monsterjamforelse
     name: monsterjamforelse
     description: Jämför arkitekturalternativ och svarslägen.
@@ -361,6 +390,13 @@ skills:
     - knowledge/skill-methods/monsterjamforelse.md
     - knowledge/decision-guide.md
     - knowledge/response-modes.md
+    - knowledge/application-and-services.md
+    - knowledge/integration-and-messaging.md
+    - knowledge/data-and-transactions.md
+    - knowledge/resilience-scaling-cloud.md
+    - knowledge/pattern-model-and-taxonomy.md
+    scripts: []
+    assets: []
   - id: arkitekturgranskning
     name: arkitekturgranskning
     description: Identifiera överdesign och risker.
@@ -369,6 +405,8 @@ skills:
     - knowledge/skill-methods/arkitekturgranskning.md
     - knowledge/resilience-scaling-cloud.md
     - knowledge/data-and-transactions.md
+    scripts: []
+    assets: []
   - id: adr
     name: adr
     description: Kvalitetssäkra arkitekturbeslut och ADR-underlag.
@@ -377,6 +415,9 @@ skills:
     - knowledge/skill-methods/adr.md
     - knowledge/decision-guide.md
     - knowledge/response-modes.md
+    scripts: []
+    assets:
+    - runtime/templates/adr.md
   - id: monsterkombinationer
     name: monsterkombinationer
     description: Analysera kombinationer och beroenden.
@@ -385,3 +426,9 @@ skills:
     - knowledge/skill-methods/monsterkombinationer.md
     - knowledge/integration-and-messaging.md
     - knowledge/data-and-transactions.md
+    scripts: []
+    assets: []
+  resource_policy: explicit
+  schema: schemas/skill-contract.schema.json
+engine:
+  enabled: false

@@ -94,10 +94,10 @@ def test_claude_projects_is_active_peer_runtime():
     assert cfg["build"]["build_claude_zip"] is True
 
 
-def test_ci_and_release_build_five_active_runtimes():
+def test_ci_and_release_build_six_active_runtimes():
     ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
-    expected = "--targets project,chat,claude_project,claude_skills,opencode,plugin"
+    expected = "--targets project,chat,claude_project,claude_skills,opencode,plugin,claude_plugin"
     assert expected in ci
     assert expected in release
 
@@ -107,9 +107,9 @@ def test_openai_plugin_is_active_skills_first_peer_runtime():
     candidates = {item["runtime_id"]: item for item in cfg["analysis"]["runtime"]["candidates"]}
     assert candidates["openai_plugin"]["activate_by_default"] is True
     assert candidates["openai_plugin"]["suitability"] == "ready"
-    plugin = cfg["runtime"]["openai_plugin"]
+    plugin = cfg["runtime"]["plugin"]
     assert plugin["enabled"] is True
-    assert plugin["mode"] == "skills_first"
+    assert plugin["mode"] == "openai_plugin"
     assert plugin["mcp_generated"] is False
     assert plugin["script_resources"] == "none"
     assert cfg["build"]["build_plugin_zip"] is True

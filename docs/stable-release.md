@@ -1,4 +1,5 @@
 # Stabil release 1.0.0
+> Historisk rapport. Aktuell migreringsstatus finns i migration-1.7.1.md och STATUS.md i projektroten.
 
 ## Resultat
 

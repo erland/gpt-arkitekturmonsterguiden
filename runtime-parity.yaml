@@ -1,35 +1,45 @@
 schema_version: 1
 reference: canonical_contract
 registered_runtimes:
-  - chatgpt_chat
-  - chatgpt_custom
-  - claude_project
-  - opencode
-  - openai_plugin
+- chatgpt_chat
+- claude_project
+- opencode
+- openai_plugin
+- claude_skills
+- claude_plugin
 compared_categories:
-  - behavior
-  - capability
-  - artifact
-  - workspace_state
-  - tool
+- behavior
+- capability
+- artifact
+- workspace_state
+- tool
 runtimes:
   chatgpt_chat:
-    suitability: ready
     active: true
-  chatgpt_custom:
     suitability: ready
-    active: true
+    host_verified: false
   claude_project:
-    suitability: ready
     active: true
+    suitability: ready
+    host_verified: false
   opencode:
-    suitability: reduced
-    active: false
-  openai_plugin:
-    suitability: ready
     active: true
-    compatibility: equivalent_runtime_dependent
+    suitability: reduced
+    host_verified: false
+  openai_plugin:
+    active: true
+    suitability: ready
+    host_verified: false
+  claude_skills:
+    active: true
+    suitability: reduced
+    host_verified: false
+  claude_plugin:
+    active: true
+    suitability: reduced
+    host_verified: false
 notes:
-  - Chat, Custom GPT och Claude Projects bär samma kritiska canonical beteende.
-  - OpenCode tillför ingen nödvändig kärnförmåga för rådgivningsflödet.
-  - OpenAI Plugin är en aktiv skills-first peer-runtime. Kärnbeteendet kräver varken persistent state, runtime-skript eller custom tools; aktuell produkt-/standardresearch och filinput är explicita hostberoenden.
+- Custom GPT avvecklat.
+- Alla sex peer runtimes byggs; strukturell paketeringsparitet är inte funktionell
+  hostparitet.
+- Webb och filinput beror på värdmiljön; inga exekverbara runtime-skript.
