@@ -1,4 +1,5 @@
 # Release candidate 1.0.0-rc.1
+> Historisk rapport. Aktuell migreringsstatus finns i migration-1.7.1.md och STATUS.md i projektroten.
 
 ## Omfattning
 

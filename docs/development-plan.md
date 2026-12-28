@@ -452,3 +452,15 @@ Samtliga planerade steg är genomförda. Projektet är i förvaltningsläge efte
 - samtliga aktiva distributioner och kvalitetsgrindar passerar,
 - dokumentationen beskriver 1.5-arkitekturen,
 - projektet är redo att mergeas och releasas.
+
+
+### Steg 21 – Migrering till GPT Byggaren 1.7.1
+
+- Inventera och bevara instruktion, Knowledge, evals och projektspecifik kod.
+- Avlägsna redundant äldre Plugin-alias från aktiv modell och bevara historiken.
+- Installera och verifiera canonical byggmotor 1.7.1.
+- Bygg sex aktiva runtime-distributioner (inklusive Claude Plugin med startskill).
+- Synkronisera dokumentation, tester och CI/release.
+- Verifiera lokalt, därefter GitHub CI och faktisk värdmiljöacceptans.
+
+Nästa åtgärd: granska den migrerade källkoden och kör CI samt hosttester före stabil release.

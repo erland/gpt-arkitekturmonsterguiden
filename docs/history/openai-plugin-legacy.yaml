@@ -1,0 +1,9 @@
+enabled: true
+role: peer_distribution
+mode: skills_first
+compatibility: equivalent_runtime_dependent
+entrypoint: skills/arkitekturmonsterguiden/SKILL.md
+web_dependency: host_runtime
+file_input_dependency: host_runtime
+mcp_generated: false
+script_resources: none

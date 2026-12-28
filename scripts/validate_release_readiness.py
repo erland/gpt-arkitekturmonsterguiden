@@ -29,7 +29,7 @@ if sums_path.is_file():
         if len(parts) == 2:
             checksums[parts[1].strip()] = parts[0]
     packages = list(dist.glob("*.zip"))
-    check(len(packages) == 6, "Expected 6 packages, got " + str(len(packages)))
+    check(len(packages) == 1 + len(cfg["build_system"]["runtime_targets"]), "Incorrect package count, got " + str(len(packages)))
     for path in packages:
         check(checksums.get(path.name) == hashlib.sha256(path.read_bytes()).hexdigest(), "Bad checksum: " + path.name)
         try:
